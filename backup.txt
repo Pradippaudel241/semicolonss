@@ -1,0 +1,1505 @@
+<?php
+session_start();
+$isLoggedIn = isset($_SESSION['user_id']);
+$userType = $_SESSION['user_type'] ?? '';
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftNepal - Empowering Artisans, Preserving Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                CraftNepal
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#crafts">Crafts</a></li>
+                <li><a href="#training">Training</a></li>
+                <?php if ($isLoggedIn): ?>
+                    <li><a href="courses.php">View Courses</a></li>
+                    <li><a href="#" id="logout">Logout</a></li>
+                <?php else: ?>
+                    <li><a href="register.php">Login|SignUp</a></li>
+                <?php endif; ?>
+                <li><a href="#join" class="cta-button">Join Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <?php if ($isLoggedIn): ?>
+                        <div class="login-message">
+                            <p>Welcome back! You are logged in as a <?php echo htmlspecialchars($userType); ?> user.</p>
+                        </div>
+                    <?php endif; ?>
+                    <div class="subtitle">Uniting for Change,</div>
+                    <h1>Building a Brighter Future</h1>
+                    <p>Join us in creating lasting impact through collaboration, compassion, and action as we preserve Nepal's heritage while empowering artisans.</p>
+                    
+                  
+
+                    <div class="hero-buttons">
+                        <a href="#training" class="btn-primary">What we do</a>
+                        <a href="#about" class="btn-secondary">Apply For Training</a>
+                        <?php if ($isLoggedIn): ?>
+                            <a href="#apply" class="btn-white" id="applyTrainingBtn">Apply for Training</a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <div class="hero-slider">
+                    <div class="slider-container">
+                        <!-- Slide 1 -->
+                        <div class="slide active" style="background-image: url('images/thanka.jpg'), linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <div class="slide-badge">Success Story</div>
+                                <div class="slide-title">Maya's Dhaka Weaving Journey</div>
+                                <div class="slide-description">From unemployment to earning 35,000 NPR monthly, Maya now preserves her family's 200-year-old tradition while training others.</div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="slide" style="background-image: url('images/bamboo.webp'), linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <div class="slide-badge">Community Impact</div>
+                                <div class="slide-title">Bamboo Crafts Revolution</div>
+                                <div class="slide-description">200+ artisans in Chitwan now create sustainable bamboo products for global eco-conscious markets.</div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="slide" style="background-image: url('images/lokta.webp'), linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <div class="slide-badge">Heritage Saved</div>
+                                <div class="slide-title">Lokta Paper Revival</div>
+                                <div class="slide-description">Ancient paper-making techniques from Dolakha now reach 25 countries, providing sustainable income for 47 artisans.</div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="slide" style="background-image: url('images/dhaka.jpg'), linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <div class="slide-badge">Urgent Action</div>
+                                <div class="slide-title">Save Dhaka Weaving</div>
+                                <div class="slide-description">Only 12 master weavers remain. Help us preserve this UNESCO-considered heritage craft before it's lost forever.</div>
+                            </div>
+                        </div>
+                    </div>
+
+              
+
+                    <!-- Slider Navigation -->
+                    <div class="slider-nav">
+                        <div class="nav-dot active" data-slide="0"></div>
+                        <div class="nav-dot" data-slide="1"></div>
+                        <div class="nav-dot" data-slide="2"></div>
+                        <div class="nav-dot" data-slide="3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Together For Change: Our Mission</h2>
+                <p class="section-subtitle">Bridging tradition with opportunity to create sustainable futures for Nepali artisans</p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Free Training</h3>
+                    <p>Providing comprehensive craft training with special focus on minorities and disabled individuals. No barriers, just opportunities.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Market Access</h3>
+                    <p>Connecting local artisans directly to international buyers, eliminating middlemen and ensuring fair compensation.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Cultural Preservation</h3>
+                    <p>Saving endangered traditional crafts for future generations while creating sustainable income opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Heritage Crafts -->
+    <section class="crafts" id="crafts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Heritage Crafts In Crisis</h2>
+                <p class="section-subtitle">Time-sensitive preservation of Nepal's traditional crafting heritage</p>
+            </div>
+
+            <div class="crafts-grid">
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-critical">Critical</div>
+                        <img src="images/1.webp" alt="Dhaka Weaving" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Dhaka Weaving</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Palpa, Western Nepal</p>
+                        <p>Traditional geometric patterns passed down through generations. UNESCO considers this craft for heritage status.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">Only 12 masters left</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-endangered">Endangered</div>
+                        <img src="images/2.webp" alt="Lokta Paper Making" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Lokta Paper Making</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Dolakha, Central Nepal</p>
+                        <p>Ancient paper-making technique using Lokta bark, prized for its durability and texture by international markets.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">47 active artisans</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-critical">Critical</div>
+                        <img src="images/3.webp" alt="Stone Carving" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Stone Carving</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Bhaktapur, Central Nepal</p>
+                        <p>Intricate stone sculptures rooted in ancient Newari craftsmanship, at risk due to modern construction trends.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">Only 15 masters left</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-endangered">Endangered</div>
+                        <img src="images/4.webp" alt="Traditional Pottery" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Traditional Pottery</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Thimi, Kathmandu Valley</p>
+                        <p>Handcrafted clay pottery using traditional wheels, threatened by mass-produced alternatives.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">35 active artisans</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-critical">Critical</div>
+                        <img src="images/5.webp" alt="Thangka Painting" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Thangka Painting</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Boudhanath, Kathmandu</p>
+                        <p>Sacred Buddhist art with intricate details, declining due to lack of skilled apprentices.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">Only 10 masters left</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="craft-card">
+                    <div class="craft-image">
+                        <div class="craft-status status-endangered">Endangered</div>
+                        <img src="images/6.webp" alt="Pashmina Weaving" class="craft-img">
+                    </div>
+                    <div class="craft-content">
+                        <h3>Pashmina Weaving</h3>
+                        <p class="craft-location"><i class="fas fa-map-marker-alt"></i> Kashmir Region, Nepal</p>
+                        <p>Fine cashmere shawls woven by hand, facing competition from mechanized production.</p>
+                        <div class="craft-masters">
+                            <span class="masters-count">28 active artisans</span>
+                            <a href="#" class="learn-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Real Stories, Real Impact</h2>
+                <p class="section-subtitle">Transforming lives through traditional crafts and modern opportunities</p>
+            </div>
+
+            <div class="impact-content">
+                <div class="impact-story">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="impact-quote">"Before CraftNepal, I was struggling to find work. Now, my Dhaka weaving skills support my entire family, and I'm teaching others to preserve our heritage."</p>
+                    <div class="quote-author">Maya Tamang</div>
+                    <div class="quote-title">Master Weaver & Trainer</div>
+                </div>
+
+                <div class="impact-metrics">
+                    <div class="metric">
+                        <div class="metric-number">500+</div>
+                        <div class="metric-label">Artisans Trained</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-number">35,000</div>
+                        <div class="metric-label">Avg Monthly Income (NPR)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-number">85%</div>
+                        <div class="metric-label">Income Increase</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-number">25</div>
+                        <div class="metric-label">Countries Reached</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Program -->
+    <section class="training" id="training">
+        <div class="container">
+            <div class="training-content">
+                <h2>Free Training Program</h2>
+                <p>Comprehensive skill development with guaranteed market access for quality products</p>
+
+                <div class="training-features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h3>Inclusive Access</h3>
+                        <p>Priority training for minorities and disabled individuals</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Hybrid Learning</h3>
+                        <p>Online modules combined with hands-on workshops</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Guaranteed Sales</h3>
+                        <p>We purchase quality products at fair prices</p>
+                    </div>
+                </div>
+
+                <a href="#apply" class="btn-white">Apply for Training</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CraftNepal</h3>
+                    <p>Empowering artisans through traditional crafts and modern opportunities. Preserving Nepal's heritage for future generations.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#crafts">Our Crafts</a></li>
+                        <li><a href="#training">Training Program</a></li>
+                        <li><a href="#impact">Impact Stories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Artisan Training</a></li>
+                        <li><a href="#">Market Access</a></li>
+                        <li><a href="#">Cultural Preservation</a></li>
+                        <li><a href="#">Community Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:info@craftnepal.org">info@craftnepal.org</a></li>
+                        <li><a href="tel:+977-1-4444444">+977-1-4444444</a></li>
+                        <li><a href="#">Kathmandu, Nepal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 CraftNepal. All rights reserved. Empowering artisans, preserving heritage.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Logout Functionality
+        const logoutLink = document.getElementById('logout');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                fetch('logout.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        window.location.href = 'index.php';
+                    }
+                })
+                .catch(error => console.error('Logout error:', error));
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Photo Slider Functionality
+        class HeroSlider {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.navDots = document.querySelectorAll('.nav-dot');
+                this.currentSlide = 0;
+                this.slideInterval = null;
+                
+                this.init();
+            }
+
+            init() {
+                this.navDots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                });
+
+                this.startAutoPlay();
+
+                const slider = document.querySelector('.hero-slider');
+                slider.addEventListener('mouseenter', () => this.stopAutoPlay());
+                slider.addEventListener('mouseleave', () => this.startAutoPlay());
+            }
+
+            goToSlide(slideIndex) {
+                this.slides[this.currentSlide].classList.remove('active');
+                this.navDots[this.currentSlide].classList.remove('active');
+                this.currentSlide = slideIndex;
+                this.slides[this.currentSlide].classList.add('active');
+                this.navDots[this.currentSlide].classList.add('active');
+            }
+
+            nextSlide() {
+                const nextIndex = (this.currentSlide + 1) % this.slides.length;
+                this.goToSlide(nextIndex);
+            }
+
+            startAutoPlay() {
+                this.slideInterval = setInterval(() => this.nextSlide(), 4000);
+            }
+
+            stopAutoPlay() {
+                if (this.slideInterval) {
+                    clearInterval(this.slideInterval);
+                }
+            }
+        }
+
+        // Animated counters
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.stat-number, .metric-number, .counter-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                        const increment = target / 50;
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            
+                            const suffix = counter.textContent.replace(/[0-9]/g, '');
+                            counter.textContent = Math.floor(current) + suffix;
+                        }, 50);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => observer.observe(counter));
+        };
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new HeroSlider();
+            animateCounters();
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+////cssss
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            position: relative;
+            height: 100px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .logo i {
+            color: #059669;
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #059669;
+        }
+
+        .cta-button {
+            background: #059669;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #047857;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2d3748;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            padding: 8rem 0 4rem;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1a202c;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #059669;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #059669;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #059669;
+            padding: 1rem 2rem;
+            border: 2px solid #059669;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+            color: white;
+        }
+
+        /* Photo Slider */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .slide-badge {
+            background: #059669;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .slide-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        /* Slider Navigation */
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* Impact Counter */
+        .impact-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            z-index: 3;
+            backdrop-filter: blur(10px);
+        }
+
+        .counter-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #059669;
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 0.875rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+       
+        /* Mission Section */
+        .mission {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mission-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .mission-icon {
+            width: 60px;
+            height: 60px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: #059669;
+        }
+
+        .mission-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+       /* Crafts Showcase */
+.crafts {
+    padding: 4rem 0;
+    background: #f8fafc;
+}
+
+.crafts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.craft-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.craft-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.craft-image {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    position: relative;
+    overflow: hidden;
+}
+
+.craft-img {
+    width: 100%;
+    height: 200px; /* Match container height for uniform sizing */
+    object-fit: cover; /* Scales image to cover area, cropping if needed */
+    object-position: center; /* Centers image to avoid awkward cropping */
+    display: block;
+}
+
+.craft-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparent for readability */
+    backdrop-filter: blur(4px); /* Optional: modern blur effect */
+}
+
+.status-critical {
+    color: #dc2626;
+    border: 1px solid #dc2626;
+}
+
+.status-endangered {
+    color: #d97706;
+    border: 1px solid #d97706;
+}
+
+.status-thriving {
+    color: #059669;
+    border: 1px solid #059669;
+}
+
+.craft-content {
+    padding: 1.5rem;
+}
+
+.craft-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.craft-location {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.craft-masters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.masters-count {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.learn-more {
+    color: #059669;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+        /* Impact Section */
+        .impact {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .impact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .impact-story {
+            background: #f0fdf4;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #059669;
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: #059669;
+            margin-bottom: 1rem;
+        }
+
+        .impact-quote {
+            font-size: 1.125rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: #059669;
+        }
+
+        .quote-title {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .metric-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Training Section */
+        .training {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+        }
+
+        .training-content {
+            text-align: center;
+        }
+
+        .training h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .training p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .training-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: #059669;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 1rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                transition: right 0.3s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                margin-top: 1rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .impact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+/* Login Message */
+.login-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #c3e6cb;
+    text-align: center;
+}
+
+/* Courses Section */
+.courses {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.course-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.course-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.course-card p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.course-card .btn-primary {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f59e0b;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.course-card .btn-primary:hover {
+    background-color: #d97706;
+}
+
+.enrolled-course {
+    background-color: #e6f3fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.enrolled-course h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.enrolled-course p {
+    margin: 5px 0;
+}
+
+
+
+///js
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Photo Slider Functionality
+        class HeroSlider {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.navDots = document.querySelectorAll('.nav-dot');
+                this.currentSlide = 0;
+                this.slideInterval = null;
+                
+                this.init();
+            }
+
+            init() {
+                // Set up navigation dots
+                this.navDots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                });
+
+                // Start auto-play
+                this.startAutoPlay();
+
+                // Pause on hover
+                const slider = document.querySelector('.hero-slider');
+                slider.addEventListener('mouseenter', () => this.stopAutoPlay());
+                slider.addEventListener('mouseleave', () => this.startAutoPlay());
+            }
+
+            goToSlide(slideIndex) {
+                // Remove active class from current slide and nav dot
+                this.slides[this.currentSlide].classList.remove('active');
+                this.navDots[this.currentSlide].classList.remove('active');
+
+                // Update current slide
+                this.currentSlide = slideIndex;
+
+                // Add active class to new slide and nav dot
+                this.slides[this.currentSlide].classList.add('active');
+                this.navDots[this.currentSlide].classList.add('active');
+            }
+
+            nextSlide() {
+                const nextIndex = (this.currentSlide + 1) % this.slides.length;
+                this.goToSlide(nextIndex);
+            }
+
+            startAutoPlay() {
+                this.slideInterval = setInterval(() => this.nextSlide(), 4000);
+            }
+
+            stopAutoPlay() {
+                if (this.slideInterval) {
+                    clearInterval(this.slideInterval);
+                }
+            }
+        }
+
+        // Animated counters
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.stat-number, .metric-number, .counter-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+                        const increment = target / 50;
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            
+                            const suffix = counter.textContent.replace(/[0-9]/g, '');
+                            counter.textContent = Math.floor(current) + suffix;
+                        }, 50);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => observer.observe(counter));
+        };
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new HeroSlider();
+            animateCounters();
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+  
+
+
+  

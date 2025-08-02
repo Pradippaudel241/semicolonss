@@ -1,0 +1,8 @@
+1.login signup validation
+//minority ko case maa , form varesi admin side maa varification garne ani tyo id lai video access garna dine
+//aru ko case maa paisa line ani dine
+//physical ko case maa gmail maa notify gardine dubai catagory ko manxe lai
+//php mailer
+
+
+2. 
